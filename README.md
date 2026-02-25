@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bubble Strike
 
-## Getting Started
+Bubble Strike is a PC-first mini game web app built with Next.js + Phaser 3.
 
-First, run the development server:
+## Features
+- Home page with game listing and route to `/games/space-shooter`.
+- Phaser game at fixed logical resolution `1280x720`.
+- FIT scaling with preserved `16:9` and DPR cap `2`.
+- MVP gameplay:
+  - inertia movement + rotate + thrust
+  - bullets and asteroid splitting (`L -> 2M`, `M -> 2S`)
+  - score, combo multiplier, shield/health, game over
+- In-canvas overlays:
+  - start
+  - pause (`Esc`)
+  - settings (sound/music toggles, volume, screenshake, particles, mouse aim)
+  - game over + replay
+- Procedural synth sound effects + ambient music (driven by settings volume/toggles).
+- Local persistence (versioned schema): settings + high score + daily best.
+- Daily challenge deterministic seed using current date (`YYYY-MM-DD`).
+- Runtime-generated fallback textures if art files are missing.
 
+## Controls
+- `W` / `Up`: thrust
+- `A` / `Left`: rotate left
+- `D` / `Right`: rotate right
+- `Space`: shoot
+- `Shift`: boost
+- `Esc`: pause/resume
+
+## Setup
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run (dev)
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Then open [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build
+```bash
+npm run build
+```
 
-## Learn More
+## Lint + typecheck
+```bash
+npm run lint
+npm run typecheck
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Asset pipeline
+Asset keys and paths are defined in:
+- `games/space-shooter/phaser/assets/manifest.ts`
+- `public/assets/manifest.json`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Expected folders:
+- `public/assets/sprites`
+- `public/assets/ui`
+- `public/assets/vfx`
+- `public/assets/backgrounds`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If files are missing, fallback textures are generated at runtime in `PreloadScene`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Docs
+- `docs/PRD_space-shooter.md`
+- `docs/TECH_DESIGN_space-shooter.md`
