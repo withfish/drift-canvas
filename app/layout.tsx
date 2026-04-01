@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Bangers, Orbitron } from "next/font/google";
+import { Bangers, Noto_Sans_SC, Orbitron } from "next/font/google";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -15,14 +16,20 @@ const bangers = Bangers({
   display: "swap",
 });
 
+const notoSansSc = Noto_Sans_SC({
+  variable: "--font-noto-sans-sc",
+  weight: ["400", "500", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://example.com"),
   title: {
-    default: "Bubble Strike | Ace Mini Games",
-    template: "%s | Bubble Strike",
+    default: "Code Drift Portrait | Ace Mini Games",
+    template: "%s | Code Drift Portrait",
   },
   description:
-    "Bubble Strike is a browser mini game where you pilot a ship and blast splitting asteroids in a neon sticker universe.",
+    "Code Drift Portrait is a browser experience that shapes code tokens into quiet, mask-driven Canvas 2D silhouettes with live tuning controls.",
 };
 
 export default function RootLayout({
@@ -32,7 +39,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${orbitron.variable} ${bangers.variable}`}>{children}</body>
+      <body
+        className={`${orbitron.variable} ${bangers.variable} ${notoSansSc.variable}`}
+      >
+        <LanguageSwitcher />
+        {children}
+      </body>
     </html>
   );
 }

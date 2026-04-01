@@ -1,14 +1,14 @@
 :root {
-  --bg-deep: #040913;
-  --bg-mid: #08142d;
-  --bg-soft: #0d1f46;
-  --ink: #e8f5ff;
-  --ink-dim: #a7d7ef;
-  --accent-cyan: #7cf8ff;
-  --accent-gold: #ffe57a;
-  --accent-pink: #ff8ce8;
-  --panel: rgba(13, 29, 61, 0.72);
-  --line: rgba(140, 243, 255, 0.5);
+  --bg-deep: #edf1f5;
+  --bg-mid: #f7f7f4;
+  --bg-soft: #ffffff;
+  --ink: #141b23;
+  --ink-dim: #5d6874;
+  --accent-cyan: #4a7dff;
+  --accent-gold: #f39c12;
+  --accent-pink: #d65db1;
+  --panel: rgba(255, 255, 255, 0.78);
+  --line: rgba(22, 30, 39, 0.08);
 }
 
 * {
@@ -25,11 +25,11 @@ body {
 
 body {
   color: var(--ink);
-  font-family: var(--font-orbitron), sans-serif;
+  font-family: var(--font-orbitron), var(--font-noto-sans-sc), sans-serif;
   background:
-    radial-gradient(circle at 16% 12%, rgba(129, 239, 255, 0.16) 0%, transparent 36%),
-    radial-gradient(circle at 84% 76%, rgba(255, 151, 242, 0.12) 0%, transparent 38%),
-    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 55%, #03060e 100%);
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.94) 0%, transparent 34%),
+    radial-gradient(circle at 84% 76%, rgba(204, 214, 229, 0.18) 0%, transparent 36%),
+    linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-mid) 48%, var(--bg-deep) 100%);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

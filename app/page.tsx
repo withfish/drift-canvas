@@ -1,35 +1,24 @@
-import Link from "next/link";
 import styles from "@/app/page.module.css";
+import { CodePortraitStudio } from "@/components/home/CodePortraitStudio";
+import { HomeHero } from "@/components/home/HomeHero";
+import {
+  parseStudioStateFromSearchParamRecord,
+  type StudioSearchParams,
+} from "@/lib/codePortraitStudioPreset";
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams?: Promise<StudioSearchParams> | StudioSearchParams;
+}) {
+  const resolvedSearchParams = searchParams ? await searchParams : {};
+  const initialStudio = parseStudioStateFromSearchParamRecord(resolvedSearchParams);
+
   return (
     <main className={styles.page}>
-      <header className={styles.hero}>
-        <p className={styles.kicker}>Ace Mini Games</p>
-        <h1>Bubble Strike Arcade Hub</h1>
-        <p>
-          A PC-first sci-fi cartoon mini game collection. Start with Bubble Strike:
-          dodge and blast splitting asteroids in a neon sticker galaxy.
-        </p>
-      </header>
-
-      <section className={styles.grid}>
-        <article className={styles.card}>
-          <div className={styles.badge}>Playable</div>
-          <h2>Bubble Strike</h2>
-          <p>
-            Rotate, thrust, and shoot your way through asteroid waves. Build combos,
-            protect your shield, and chase daily seeded highscores.
-          </p>
-          <ul>
-            <li>Logical resolution: 1280x720</li>
-            <li>WASD/Arrows + Space + Shift + Esc</li>
-            <li>Daily challenge + local best tracking</li>
-          </ul>
-          <Link className={styles.cta} href="/games/space-shooter">
-            Launch Game
-          </Link>
-        </article>
+      <section className={styles.heroSection}>
+        <HomeHero />
+        <CodePortraitStudio className={styles.canvasPanel} initialStudio={initialStudio} />
       </section>
     </main>
   );
